@@ -1,0 +1,43 @@
+{% extends 'books/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ book.title }}</h1>
+        <h3 class="text-muted">by {{ book.author }}</h3>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Book Information</h5>
+                <table class="table">
+                    <tr>
+                        <td><strong>Title:</strong></td>
+                        <td>{{ book.title }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Author:</strong></td>
+                        <td>{{ book.author }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Published Date:</strong></td>
+                        <td>{{ book.published_date }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Price:</strong></td>
+                        <td>${{ book.price }}</td>
+                    </tr>
+                </table>
+                
+                {% if book.description %}
+                <h5>Description</h5>
+                <p>{{ book.description }}</p>
+                {% endif %}
+                
+                <a href="{% url 'book_list' %}" class="btn btn-secondary">Back to All Books</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
